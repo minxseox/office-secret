@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { io } from "socket.io-client";
 import LoginPage from "./pages/Auth/LoginPage";
 import HomePage from "./pages/HomePage";
 import ExplorePage from "./pages/ExplorePage";
@@ -12,6 +13,56 @@ export default function App() {
   });
 
   const [currentTab, setCurrentTab] = useState("home");
+  const [roomId, setRoomId] = useState(null);
+  const [notification, setNotification] = useState(null);
+
+  useEffect(() => {
+  if (!user) return;
+
+  const socket = io("http://localhost:5000");
+
+  socket.on("match_success", (data) => {
+    console.log("🔔 매칭 알림:", data);
+
+    if (data.user1 === user.id || data.user2 === user.id) {
+      setNotification(data.message);
+
+      setTimeout(() => {
+        setNotification(null);
+      }, 3000);
+    }
+  });
+
+  socket.on("receive_like", (data) => {
+  console.log("💗 호감 알림:", data);
+
+  if (String(data.toUserId) === String(user.id)) {
+    setNotification(data.message);
+
+    setTimeout(() => {
+      setNotification(null);
+    }, 3000);
+  }
+});
+
+  socket.on("receive_poke", (data) => {
+    console.log("👉 콕 찌르기 알림:", data);
+
+    if (data.toUserId === user.id) {
+      setNotification(
+        `${data.senderNickname}님이 콕 찔렀습니다!`
+      );
+
+      setTimeout(() => {
+        setNotification(null);
+      }, 3000);
+    }
+  });
+
+  return () => {
+    socket.disconnect();
+  };
+}, [user]);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -28,7 +79,26 @@ export default function App() {
 
   // 로그인 시 헤더 및 탭 화면 출력
   return (
-    <div className="app-container">
+  <div className="app-container">
+
+    {notification && (
+      <div
+        style={{
+          position: "fixed",
+          top: "20px",
+          right: "20px",
+          padding: "14px 20px",
+          background: "#4f46e5",
+          color: "white",
+          borderRadius: "10px",
+          zIndex: 9999,
+          boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+        }}
+      >
+        🔔 {notification}
+      </div>
+    )}
+
       <header
         className="global-header"
         style={{
@@ -101,8 +171,21 @@ export default function App() {
 
       <main style={{ padding: "24px" }}>
         {currentTab === "home" && <HomePage user={user} />}
-        {currentTab === "explore" && <ExplorePage user={user} />}
-        {currentTab === "lounge" && <LoungePage user={user} />}
+{currentTab === "explore" && (
+  <ExplorePage
+    user={user}
+    onMatchSuccess={(roomId) => {
+      setRoomId(roomId);
+      setCurrentTab("lounge");
+    }}
+  />
+)}
+{currentTab === "lounge" && (
+  <LoungePage
+    user={user}
+    roomId={roomId}
+  />
+)}
       </main>
     </div>
   );
