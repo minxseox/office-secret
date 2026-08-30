@@ -182,3 +182,28 @@
     border-right-color: var(--border);
   }
 }
+
+.matching-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.matching-card-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.matching-card-buttons button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.matching-card-buttons button:hover {
+  opacity: 0.8;
+}
