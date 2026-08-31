@@ -1,30 +1,47 @@
 function MatchingCard({ user, onLike, onPoke }) {
   return (
-    <div className="matching-card">
+    <article className="matching-card">
+
+      <div className="card-top">
+        <div className="profile-image">
+          👤
+        </div>
+
+        <button
+          className="like-button"
+          onClick={() => onLike(user.id)}
+        >
+          ♡
+        </button>
+      </div>
+
+      <div className="profile-label">
+        익명 프로필
+      </div>
+
       <h2>{user.profile.nickname}</h2>
 
-      <p>{user.department}</p>
+      <p className="profile-description">
+        취향이 비슷한 사람과 즐거운 시간을 보내고 싶어요.
+      </p>
 
-      <p>MBTI: {user.profile.mbti}</p>
-
-      <p>좋아하는 간식: {user.profile.snack}</p>
-
-      <div>
+      <div className="tag-list">
         {user.profile.tags.map((tag) => (
-          <span key={tag}>{tag}</span>
+          <span key={tag} className="profile-tag">
+            {tag.replace("#", "")}
+          </span>
         ))}
       </div>
 
-      <div>
-        <button onClick={() => onLike(user.id)}>
-          💗 호감 보내기
-        </button>
+      <button
+        className="signal-button"
+        onClick={() => onPoke(user.id)}
+      >
+        시그널 보내기
+        <span>➤</span>
+      </button>
 
-        <button onClick={() => onPoke(user.id)}>
-          👉 콕 찌르기
-        </button>
-      </div>
-    </div>
+    </article>
   )
 }
 

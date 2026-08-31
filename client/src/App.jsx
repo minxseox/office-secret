@@ -4,6 +4,7 @@ import LoginPage from "./pages/Auth/LoginPage";
 import HomePage from "./pages/HomePage";
 import ExplorePage from "./pages/ExplorePage";
 import LoungePage from "./pages/LoungePage";
+import BlockSetupPage from "./pages/Auth/BlockSetupPage";
 import "./App.css";
 
 export default function App() {
@@ -170,7 +171,13 @@ export default function App() {
       </header>
 
       <main style={{ padding: "24px" }}>
-        {currentTab === "home" && <HomePage user={user} />}
+        {currentTab === "home" && (
+  <HomePage
+    user={user}
+    onNavigate={setCurrentTab}
+  />
+)}
+
 {currentTab === "explore" && (
   <ExplorePage
     user={user}
@@ -185,6 +192,9 @@ export default function App() {
     user={user}
     roomId={roomId}
   />
+)}
+{currentTab === "profile" && (
+  <BlockSetupPage />
 )}
       </main>
     </div>

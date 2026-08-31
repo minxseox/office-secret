@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import MatchingCard from '../components/MatchingCard'
 
 function ExplorePage({ onMatchSuccess }) {
-    const [users, setUsers] = useState([])
+  const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
@@ -31,92 +31,104 @@ function ExplorePage({ onMatchSuccess }) {
     fetchUsers()
   }, [])
 
+  // 호감 보내기
   const handleLike = async (userId) => {
-  console.log('💗 호감 보내기 시작')
-  console.log('내 ID:', 'user_1')
-  console.log('상대 ID:', userId)
+    try {
+      const response = await fetch(
+        'http://localhost:5000/api/interactions/like',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            fromUserId: 'user_1',
+            toUserId: userId,
+          }),
+        }
+      )
 
-  try {
-    const response = await fetch(
-      'http://localhost:5000/api/interactions/like',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          fromUserId: 'user_1',
-          toUserId: String(userId),
-        }),
+      const data = await response.json()
+
+      if (!data.success) {
+        throw new Error('호감 보내기에 실패했습니다.')
       }
-    )
 
-    const data = await response.json()
+      if (data.isMatch) {
+        alert('🎉 매칭 성공! 시크릿 라운지로 이동합니다.')
+        console.log('방 ID:', data.roomId)
 
-    console.log('💗 호감 API 응답:', data)
-
-    if (!data.success) {
-      throw new Error('호감 보내기에 실패했습니다.')
+        onMatchSuccess(data.roomId)
+      } else {
+        alert('💗 호감을 보냈어요!')
+      }
+    } catch (error) {
+      console.error(error)
+      alert('호감 보내기에 실패했습니다.')
     }
-
-    if (data.isMatch) {
-      console.log('🎉 매칭 성공!')
-      console.log('방 ID:', data.roomId)
-
-      alert('🎉 매칭 성공! 시크릿 라운지로 이동합니다.')
-
-      onMatchSuccess(data.roomId)
-    } else {
-      alert('💗 호감을 보냈어요!')
-    }
-  } catch (error) {
-    console.error('❌ 호감 보내기 오류:', error)
-    alert('호감 보내기에 실패했습니다.')
   }
-}
 
+  // 콕 찌르기
   const handlePoke = async (userId) => {
-  try {
-    const response = await fetch(
-      'http://localhost:5000/api/interactions/poke',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          fromUserId: 'user_1',
-          toUserId: userId,
-          pokeType: '☕ 탕비실 커피 한잔 어때요?',
-        }),
+    try {
+      const response = await fetch(
+        'http://localhost:5000/api/interactions/poke',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            fromUserId: 'user_1',
+            toUserId: userId,
+            pokeType: '☕ 탕비실 커피 한잔 어때요?',
+          }),
+        }
+      )
+
+      const data = await response.json()
+
+      if (!data.success) {
+        throw new Error('콕 찌르기에 실패했습니다.')
       }
-    )
 
-    const data = await response.json()
-
-    if (!data.success) {
-      throw new Error('콕 찌르기에 실패했습니다.')
+      alert(data.message)
+      console.log('콕 찌르기 결과:', data.poke)
+    } catch (error) {
+      console.error(error)
+      alert('콕 찌르기에 실패했습니다.')
     }
-
-    alert(data.message)
-    console.log('콕 찌르기 결과:', data.poke)
-  } catch (error) {
-    console.error(error)
-    alert('콕 찌르기에 실패했습니다.')
   }
-}
 
+  // 로딩
   if (loading) {
     return <p>추천 상대를 찾고 있어요...</p>
   }
 
+  // 에러
   if (error) {
     return <p>{error}</p>
   }
 
   return (
-    <main>
-      <h1>오늘의 시크릿 매칭</h1>
+    <main className="explore-page">
+      <section className="explore-header">
+        <div>
+          <span className="section-label">
+            RECOMMEND EXPLORE
+          </span>
+
+          <h1>오늘의 추천 탐색</h1>
+
+          <p>
+            취향이 닮은 사람들을 조심스럽게 둘러보세요.
+          </p>
+        </div>
+
+        <div className="preference-badge">
+          🔍 취향 3개 반영됨
+        </div>
+      </section>
 
       <div className="matching-list">
         {users.map((user) => (
@@ -128,6 +140,10 @@ function ExplorePage({ onMatchSuccess }) {
           />
         ))}
       </div>
+
+      <p className="explore-notice">
+        마음에 들지 않아도 괜찮아요. 상대방에게는 아무것도 전달되지 않습니다.
+      </p>
     </main>
   )
 }
