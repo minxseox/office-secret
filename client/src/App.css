@@ -387,7 +387,6 @@
   color: #aaa5b5;
 }
 
-
 /* 프로필 설정 카드 */
 
 .profile-setup-card {
@@ -403,7 +402,6 @@
 
   box-shadow: 0 10px 30px rgba(80, 65, 110, 0.06);
 }
-
 
 /* 프로필 사진 */
 
@@ -450,7 +448,6 @@
   background: #ebe5ff;
 }
 
-
 /* 입력 영역 */
 
 .profile-form {
@@ -469,7 +466,6 @@
   font-size: 13px;
   font-weight: 600;
 }
-
 
 /* 입력창 */
 
@@ -512,7 +508,6 @@
   line-height: 1.6;
 }
 
-
 /* 입력창 클릭 */
 
 .profile-form input:focus,
@@ -522,7 +517,6 @@
 
   box-shadow: 0 0 0 3px rgba(99, 88, 216, 0.08);
 }
-
 
 /* 저장 버튼 */
 
@@ -562,7 +556,6 @@
   margin: 0 auto;
   padding: 65px 24px 80px;
 }
-
 
 /* 히어로 */
 
@@ -604,7 +597,6 @@
 
   color: #aaa5b5;
 }
-
 
 /* 내 프로필 카드 */
 
@@ -669,7 +661,6 @@
   font-size: 12px;
   color: #aaa5b5;
 }
-
 
 /* 메뉴 버튼 */
 
@@ -736,7 +727,6 @@
   opacity: 0.8;
 }
 
-
 /* 추천 링크 */
 
 .recommend-link {
@@ -766,11 +756,9 @@
   opacity: 0.75;
 }
 
-
 /* 모바일 */
 
 @media (max-width: 600px) {
-
   .home-page {
     padding: 45px 18px 60px;
   }
@@ -782,5 +770,205 @@
   .home-actions {
     grid-template-columns: 1fr;
   }
+}
+/* ========================================= */
+/* 메인 홈 페이지 울렁울렁 & 젤리 인터랙션 */
+/* ========================================= */
 
+@keyframes jellyWave {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  30% {
+    transform: scale(1.025, 0.975) translateY(-6px);
+  }
+  50% {
+    transform: scale(0.985, 1.015) translateY(-8px);
+  }
+  70% {
+    transform: scale(1.01, 0.99) translateY(-6px);
+  }
+  100% {
+    transform: scale(1.02) translateY(-6px);
+  }
+}
+
+/* 텍스트 그라데이션 및 반짝임 */
+.home-hero h1 span {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.home-hero h1 span:hover {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+/* 중앙 프로필 카드 인터랙션 */
+.my-profile-card {
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.my-profile-card:hover {
+  animation: jellyWave 0.7s ease-in-out forwards;
+  box-shadow:
+    0 24px 48px -12px rgba(99, 102, 241, 0.12),
+    0 8px 16px -4px rgba(0, 0, 0, 0.04);
+  border-color: #e0e7ff;
+}
+
+.my-profile-card:hover .profile-icon {
+  transform: scale(1.15) rotate(6deg);
+  background-color: #ede9fe;
+}
+
+.profile-icon {
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.3s;
+}
+
+/* 하단 주요 액션 버튼 (내 프로필 설정 / 시크릿 라운지) */
+.home-action {
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  cursor: pointer;
+}
+
+.home-action:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.profile-action:hover {
+  box-shadow: 0 16px 30px -6px rgba(79, 70, 229, 0.45);
+}
+
+.profile-action:hover .action-icon {
+  transform: scale(1.25) rotate(15deg);
+}
+
+.lounge-action:hover {
+  box-shadow: 0 16px 30px -6px rgba(16, 185, 129, 0.45);
+}
+
+.lounge-action:hover .action-icon {
+  transform: scale(1.25) translateY(-2px);
+}
+
+.action-icon {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 하단 링크 버튼 */
+.recommend-link {
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.recommend-link:hover {
+  color: #4338ca;
+  transform: translateX(4px);
+}
+
+.recommend-link:hover span {
+  transform: translateX(4px);
+}
+
+.recommend-link span {
+  transition: transform 0.25s ease;
+}
+/* ========================================= */
+/* 메인 화면 핑크빛 오로라 & 마우스 트래킹 배경 */
+/* ========================================= */
+
+.home-page-wrapper {
+  position: relative;
+  min-height: 85vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 마우스 커서를 은은하게 따라다니는 핑크빛 조명 광선 */
+.cursor-glow {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 114, 182, 0.22) 0%,
+    rgba(192, 132, 252, 0.12) 40%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s cubic-bezier(0.2, 0, 0.2, 1);
+  z-index: 0;
+  filter: blur(25px);
+}
+
+/* 몽환적으로 둥둥 떠다니는 핑크빛 배경 오브 1 (좌측 상단) */
+.bg-blob-pink-1 {
+  position: absolute;
+  top: 5%;
+  left: 10%;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(
+    circle,
+    rgba(251, 113, 133, 0.2) 0%,
+    rgba(244, 114, 182, 0.08) 60%,
+    transparent 80%
+  );
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+  animation: floatOrb 9s ease-in-out infinite alternate;
+}
+
+/* 몽환적으로 둥둥 떠다니는 라벤더빛 배경 오브 2 (우측 하단) */
+.bg-blob-pink-2 {
+  position: absolute;
+  bottom: 10%;
+  right: 12%;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(
+    circle,
+    rgba(232, 121, 249, 0.18) 0%,
+    rgba(168, 85, 247, 0.08) 60%,
+    transparent 80%
+  );
+  border-radius: 50%;
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: 0;
+  animation: floatOrb 12s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(25px, -35px) scale(1.1);
+  }
+  100% {
+    transform: translate(-20px, 25px) scale(0.95);
+  }
+}
+
+/* 홈 페이지 내부 콘텐츠가 배경 위에 올라오도록 레이어 순서 지정 */
+.home-page {
+  position: relative;
+  z-index: 1;
 }
